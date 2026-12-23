@@ -80,7 +80,7 @@
           "@id": "https://www.thirupathirealestates.com/#business"
         }
       },
-      {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I calculate the value of land?", "acceptedAnswer": {"@type": "Answer", "text": "Multiply the area by the rate in the same unit. A 2,400 sq ft plot at ₹4,500 per sq ft is worth ₹1.08 crore. If the rate is quoted per cent, first convert: one cent is 435.6 sq ft."}}, {"@type": "Question", "name": "What is the guideline value?", "acceptedAnswer": {"@type": "Answer", "text": "The minimum value the Tamil Nadu Registration Department fixes for each street or survey number. Stamp duty is charged on the higher of the guideline value and the agreed price, so check it on TNREGINET before you agree a price."}}, {"@type": "Question", "name": "Is the market value the same as the guideline value?", "acceptedAnswer": {"@type": "Answer", "text": "Usually not. In growing areas the market price is often well above the guideline value, while in some places the guideline value is higher. This calculator shows both so you can see the difference."}}, {"@type": "Question", "name": "How much does it cost to register the land?", "acceptedAnswer": {"@type": "Answer", "text": "For a sale deed, 7% stamp duty plus 4% registration fee on the higher of the two values. The calculator adds this to give the total cost."}}]}
+      {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I calculate the value of land?", "acceptedAnswer": {"@type": "Answer", "text": "Multiply the area by the rate in the same unit. A 2,400 sq ft plot at ₹4,500 per sq ft is worth ₹1.08 crore. If the rate is quoted per cent, first convert: one cent is 435.6 sq ft."}}, {"@type": "Question", "name": "What is the guideline value?", "acceptedAnswer": {"@type": "Answer", "text": "The minimum value the Tamil Nadu Registration Department fixes for each street or survey number. Stamp duty is charged on the higher of the guideline value and the agreed price, so check it on TNREGINET before you agree a price."}}, {"@type": "Question", "name": "Is the market value the same as the guideline value?", "acceptedAnswer": {"@type": "Answer", "text": "Usually not. In growing areas the market price is often well above the guideline value, while in some places the guideline value is higher. This calculator shows both so you can see the difference."}}, {"@type": "Question", "name": "How much does it cost to register the land?", "acceptedAnswer": {"@type": "Answer", "text": "For a sale deed, 7% stamp duty plus 2% registration fee on the higher of the two values. The calculator adds this to give the total cost."}}]}
     ]
   }
   </script>
@@ -177,11 +177,11 @@
       <ul>
         <li><strong>Market value:</strong> the price buyers and sellers actually agree, set by location, road access, approvals and demand.</li>
         <li><strong>Guideline value:</strong> the government's minimum value for that street or survey number, published on TNREGINET. Stamp duty is charged on the higher of the two.</li>
-        <li><strong>Registration cost:</strong> 7% stamp duty plus 4% registration fee for a sale deed.</li>
+        <li><strong>Registration cost:</strong> 7% stamp duty plus 2% registration fee for a sale deed.</li>
       </ul>
 
       <h2>A worked example</h2>
-      <p>A 5 cent plot is offered at ₹6 lakh per cent, so the price is ₹30 lakh. Five cents is 2,178 sq ft; with a guideline rate of ₹1,200 per sq ft the guideline value is ₹26.1 lakh. The price is higher, so duty is charged on ₹30 lakh: ₹2,10,000 stamp duty plus ₹1,20,000 registration fee, ₹33.3 lakh in all.</p>
+      <p>A 5 cent plot is offered at ₹6 lakh per cent, so the price is ₹30 lakh. Five cents is 2,178 sq ft; with a guideline rate of ₹1,200 per sq ft the guideline value is ₹26.1 lakh. The price is higher, so duty is charged on ₹30 lakh: ₹2,10,000 stamp duty plus ₹60,000 registration fee, ₹32.7 lakh in all.</p>
 
       <h2>Frequently asked questions</h2>
       <h3>How do I calculate the value of land?</h3>
@@ -191,7 +191,7 @@
       <h3>Is the market value the same as the guideline value?</h3>
       <p>Usually not. In growing areas the market price is often well above the guideline value, while in some places the guideline value is higher. This calculator shows both so you can see the difference.</p>
       <h3>How much does it cost to register the land?</h3>
-      <p>For a sale deed, 7% stamp duty plus 4% registration fee on the higher of the two values. The calculator adds this to give the total cost.</p>
+      <p>For a sale deed, 7% stamp duty plus 2% registration fee on the higher of the two values. The calculator adds this to give the total cost.</p>
 
       <div class="callout">Need help with a unit first? Use the <a href="/tools/land-area-converter.html">land area converter</a>. For the full cost breakdown with TDS, see the <a href="/tools/stamp-duty-calculator.html">registration charges calculator</a>. Selling or buying land? Browse <a href="/properties/">our listings</a> or call <a href="tel:+919884836380" data-track="land value calculator call">98848 36380</a>.</div>
     </div>
@@ -254,14 +254,14 @@
         var rate = num('rate') / F[$('rateUnit').value];
         var out = $('valResult');
         if (!sqft || !rate) { out.innerHTML = '<p class="tool-empty">Enter the area and the rate.</p>'; return; }
-        var value = sqft * rate, gl = sqft * num('glRate'), base = Math.max(value, gl), reg = base * 0.11;
+        var value = sqft * rate, gl = sqft * num('glRate'), base = Math.max(value, gl), reg = base * 0.09;
         var rows = [
           ['Area', Math.round(sqft).toLocaleString('en-IN') + ' sq ft = ' + (sqft / 435.6).toFixed(2) + ' cents = ' + (sqft / 2400).toFixed(2) + ' grounds'],
           ['Rate per sq ft', inr(rate) + ' (' + inr(rate * 435.6) + ' per cent, ' + inr(rate * 2400) + ' per ground)'],
           ['Land value at market rate', '<strong>' + inr(value) + words(value) + '</strong>']
         ];
         if (gl) rows.push(['Guideline value', inr(gl) + words(gl)]);
-        rows.push(['Stamp duty + registration (11%)', inr(reg) + (gl > value ? ' (on the guideline value)' : '')]);
+        rows.push(['Stamp duty + registration (9%)', inr(reg) + (gl > value ? ' (on the guideline value)' : '')]);
         rows.push(['Total cost to the buyer', inr(value + reg) + words(value + reg)]);
         out.innerHTML = '<table class="facts">' + rows.map(function (r) {
           return '<tr><th scope="row">' + r[0] + '</th><td>' + r[1] + '</td></tr>';

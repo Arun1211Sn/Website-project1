@@ -80,7 +80,7 @@
           "@id": "https://www.thirupathirealestates.com/#business"
         }
       },
-      {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What are the registration charges for a house or land in Chennai?", "acceptedAnswer": {"@type": "Answer", "text": "For a sale deed it is 7% stamp duty plus 2% registration fee, 9% of the higher of the sale price and the guideline value. A ₹50 lakh house therefore costs ₹4,50,000 to register, plus document writer and office charges."}}, {"@type": "Question", "name": "Are registration charges different outside Chennai?", "acceptedAnswer": {"@type": "Answer", "text": "No. The 7% and 2% rates apply across Tamil Nadu. What differs is the guideline value, which is set for each street or survey number, so the same plot size can cost very different amounts to register."}}, {"@type": "Question", "name": "Is stamp duty charged on the sale price or the guideline value?", "acceptedAnswer": {"@type": "Answer", "text": "On whichever is higher. If the deed shows less than the guideline value, the sub-registrar charges duty on the guideline value."}}, {"@type": "Question", "name": "Do women buyers pay less?", "acceptedAnswer": {"@type": "Answer", "text": "Women buying a house, flat, plot or farm land worth up to ₹10 lakh get a 1% reduction in the registration fee. Above ₹10 lakh the normal rate applies."}}, {"@type": "Question", "name": "When does the buyer have to deduct TDS?", "acceptedAnswer": {"@type": "Answer", "text": "When the sale price is ₹50 lakh or more, the buyer deducts 1% from the payment to the seller and files Form 26QB. It is part of the price, not an extra cost."}}]}
+      {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What are the registration charges for a house or land in Chennai?", "acceptedAnswer": {"@type": "Answer", "text": "For a sale deed it is 7% stamp duty plus 2% registration fee, 9% of the higher of the sale price and the guideline value. A ₹50 lakh house therefore costs ₹4,50,000 to register, plus document writer and office charges."}}, {"@type": "Question", "name": "Are registration charges different outside Chennai?", "acceptedAnswer": {"@type": "Answer", "text": "No. The 7% and 2% rates apply across Tamil Nadu. What differs is the guideline value, which is set for each street or survey number, so the same plot size can cost very different amounts to register."}}, {"@type": "Question", "name": "Is stamp duty charged on the sale price or the guideline value?", "acceptedAnswer": {"@type": "Answer", "text": "On whichever is higher. If the deed shows less than the guideline value, the sub-registrar charges duty on the guideline value."}}, {"@type": "Question", "name": "Do women buyers pay less?", "acceptedAnswer": {"@type": "Answer", "text": "Women buying a house, flat, plot or farm land worth up to ₹10 lakh get a 1% reduction in the registration fee. Above ₹10 lakh the normal rate applies."}}, {"@type": "Question", "name": "When does the buyer have to deduct TDS?", "acceptedAnswer": {"@type": "Answer", "text": "When the sale price or the guideline value is ₹50 lakh or more, the buyer deducts 1% of the higher figure from the payment to the seller and files Form 141. It is part of the price, not an extra cost."}}]}
     ]
   }
   </script>
@@ -177,12 +177,12 @@
       <ul>
         <li><strong>Stamp duty:</strong> 7% for a sale deed in Tamil Nadu.</li>
         <li><strong>Registration fee:</strong> 2% for a sale deed (cut from 4% on 1 April 2023). Women buying a house, flat, plot or farm land worth up to ₹10 lakh get a 1% concession.</li>
-        <li><strong>TDS:</strong> if the price is ₹50 lakh or more, the buyer deducts 1% from the payment to the seller and deposits it with Form 26QB. This is not an extra cost, but you must arrange it before registration.</li>
+        <li><strong>TDS:</strong> if the price or the guideline value is ₹50 lakh or more, the buyer deducts 1% of the higher figure from the payment to the seller and deposits it with Form 141, which replaced Form 26QB in April 2026. This is not an extra cost. It is due within 30 days from the end of the month in which you deduct it.</li>
       </ul>
       <p>Rates are set by the state and do change. The rate boxes above are editable, so you can match them to the figure your sub-registrar quotes. Gift, settlement, partition and release deeds between family members have their own lower rates and are not covered by this calculator.</p>
 
       <h2>A worked example</h2>
-      <p>A 2,400 sq ft plot is bought for ₹85 lakh. The guideline rate is ₹4,000 per sq ft, so the guideline value is ₹96 lakh. Duty is charged on ₹96 lakh: stamp duty ₹6,72,000 plus registration fee ₹1,92,000, a total of ₹8,64,000. Because the price is above ₹50 lakh, the buyer also deducts ₹85,000 TDS from the payment to the seller.</p>
+      <p>A 2,400 sq ft plot is bought for ₹85 lakh. The guideline rate is ₹4,000 per sq ft, so the guideline value is ₹96 lakh. Duty is charged on ₹96 lakh: stamp duty ₹6,72,000 plus registration fee ₹1,92,000, a total of ₹8,64,000. Because the value is above ₹50 lakh, the buyer also deducts 1% TDS on the higher figure, ₹96,000, from the payment to the seller.</p>
 
       <h2>Other costs on registration day</h2>
       <ul>
@@ -202,7 +202,7 @@
       <h3>Do women buyers pay less?</h3>
       <p>Women buying a house, flat, plot or farm land worth up to ₹10 lakh get a 1% reduction in the registration fee. Above ₹10 lakh the normal rate applies.</p>
       <h3>When does the buyer have to deduct TDS?</h3>
-      <p>When the sale price is ₹50 lakh or more, the buyer deducts 1% from the payment to the seller and files Form 26QB. It is part of the price, not an extra cost.</p>
+      <p>When the sale price or the guideline value is ₹50 lakh or more, the buyer deducts 1% of the higher figure from the payment to the seller and files Form 141. It is part of the price, not an extra cost.</p>
 
       <div class="callout">Buying one of <a href="/properties/">our listed properties</a>? We check the guideline value and prepare a cost sheet for you. Call <a href="tel:+919884836380" data-track="stamp calculator call">98848 36380</a>.</div>
     </div>
@@ -269,7 +269,7 @@
         var womenOk = $('women').checked && base <= 1e6;
         if (womenOk) regRate = Math.max(regRate - 1, 0);
         var stamp = base * stampRate / 100, reg = base * regRate / 100, total = stamp + reg;
-        var tds = price >= 5e6 ? price * 0.01 : 0;
+        var tds = base >= 5e6 ? base * 0.01 : 0;
         var rows = [
           ['Duty charged on', inr(base) + (words(base) ? ' (' + words(base) + ')' : '') + (guide > price ? ' (guideline value is higher)' : '')],
           ['Stamp duty (' + stampRate + '%)', inr(stamp)],

@@ -101,6 +101,11 @@ img { max-width: 100%; display: block; }
   margin-bottom: 0.75rem;
 }
 .page-hero .crumbs a { color: var(--gold); }
+.page-hero .updated {
+  font-size: 0.85rem;
+  color: var(--gray-400);
+  margin-top: 0.75rem;
+}
 
 /* Content */
 article.page-content {
